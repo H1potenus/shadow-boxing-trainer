@@ -1,0 +1,207 @@
+{
+  "_doc": [
+    "Moves are defined entirely by data; the code has no move-specific branches.",
+    "Parameters (orthodox stance, left foot forward): root=[x,y,z] hip center offset (m), hipYaw=hip rotation (degrees, + => right hip back),",
+    "twist=extra chest rotation relative to the hip, lean=side lean (+ right), pitch=forward lean (+ forward), pivot=whole-body turn on the front foot (- => turn left),",
+    "lHand/rHand=[x,y,z] glove target relative to the HEAD (world axes), lPole/rPole=direction the elbow bends toward,",
+    "lShrug/rShrug=shoulder raise (m), lFoot/rFoot=[dx,dz,direction(degrees),heel raise(m),foot raise(m)].",
+    "keys: key poses starting from guard (t=0..1 fraction of the duration). With retrace=true the punch rewinds along the SAME path back to guard after the peak pose.",
+    "derive+add: derives a move by adding values to another move's keys (except the guard poses at the ends), e.g. body punches.",
+    "travel: how far the stance shifts forward/back after the move (step in/out). mirrorCode: code played instead in southpaw stance (direction-dependent moves)."
+  ],
+  "guard": {
+    "root": [0, 0, 0],
+    "hipYaw": 35,
+    "twist": 0,
+    "lean": 0,
+    "pitch": 4,
+    "pivot": 0,
+    "lHand": [-0.11, -0.14, 0.36],
+    "lPole": [-0.15, -1, 0],
+    "rHand": [0.07, -0.13, 0.12],
+    "rPole": [0.15, -1, 0],
+    "lShrug": 0,
+    "rShrug": 0,
+    "lFoot": [0, 0, 15, 0, 0],
+    "rFoot": [0, 0, 50, 0, 0]
+  },
+  "moves": {
+    "1": {
+      "name": "Jab", "nameSP": "Jab", "detail": "left straight", "detailSP": "right straight",
+      "say": { "tr": "bir", "en": "one" },
+      "side": "lead", "type": "punch", "hand": "l", "dur": 0.38, "retrace": true, "hold": 0.08,
+      "keys": [
+        { "t": 0.42, "ease": "outCubic", "hit": { "hand": "l", "push": [0.05, 1.0] },
+          "hipYaw": 42, "twist": 8, "root": [-0.01, -0.01, 0.04], "pitch": 6, "lShrug": 0.035,
+          "lHand": [0.0, -0.03, 0.85], "lPole": [-0.25, -1, 0], "rHand": [0.06, -0.12, 0.1],
+          "lFoot": [0, 0.03, 15, 0, 0] }
+      ]
+    },
+    "2": {
+      "name": "Cross", "nameSP": "Cross", "detail": "right straight", "detailSP": "left straight",
+      "say": { "tr": "iki", "en": "two" },
+      "side": "rear", "type": "punch", "hand": "r", "dur": 0.46, "retrace": true, "hold": 0.07,
+      "keys": [
+        { "t": 0.16, "ease": "inOutSine", "hipYaw": 27, "root": [0, -0.01, 0.02], "rFoot": [0, 0, 38, 0.03, 0] },
+        { "t": 0.46, "ease": "outCubic", "hit": { "hand": "r", "push": [-0.05, 1.3] },
+          "hipYaw": -6, "twist": -14, "root": [0.0, -0.025, 0.08], "pitch": 8, "lean": -2, "rShrug": 0.035,
+          "rHand": [-0.02, -0.03, 0.85], "rPole": [0.2, -1, 0], "lHand": [-0.09, -0.13, 0.28],
+          "rFoot": [0, 0, 10, 0.07, 0] }
+      ]
+    },
+    "3": {
+      "name": "Left hook", "nameSP": "Right hook", "detail": "lead hook", "detailSP": "lead hook",
+      "say": { "tr": "üç", "en": "three" },
+      "side": "lead", "type": "punch", "hand": "l", "dur": 0.55, "retrace": true, "hold": 0.07,
+      "keys": [
+        { "t": 0.24, "ease": "inOutSine", "hipYaw": 30, "twist": -4, "root": [-0.02, -0.035, 0],
+          "lHand": [-0.2, -0.12, 0.32], "lPole": [-1, 0.05, -0.2] },
+        { "t": 0.52, "ease": "outCubic", "hit": { "hand": "l", "push": [0.9, 0.25] },
+          "hipYaw": 60, "twist": 14, "root": [0.02, -0.035, 0.02], "lean": 2, "lShrug": 0.03,
+          "lHand": [0.0, -0.2, 0.56], "lPole": [-1, 0.1, 0], "lFoot": [0, 0, 62, 0.04, 0] }
+      ]
+    },
+    "4": {
+      "name": "Right hook", "nameSP": "Left hook", "detail": "rear hook", "detailSP": "rear hook",
+      "say": { "tr": "dört", "en": "four" },
+      "side": "rear", "type": "punch", "hand": "r", "dur": 0.58, "retrace": true, "hold": 0.07,
+      "keys": [
+        { "t": 0.24, "ease": "inOutSine", "hipYaw": 28, "twist": 2, "root": [0.02, -0.035, 0.01],
+          "rHand": [0.2, -0.12, 0.22], "rPole": [1, 0.05, -0.2], "rFoot": [0, 0, 40, 0.03, 0] },
+        { "t": 0.52, "ease": "outCubic", "hit": { "hand": "r", "push": [-0.9, 0.25] },
+          "hipYaw": -18, "twist": -16, "root": [0.0, -0.035, 0.09], "lean": -2, "rShrug": 0.03,
+          "rHand": [0.02, -0.19, 0.45], "rPole": [1, 0.1, 0], "lHand": [-0.12, -0.13, 0.28],
+          "rFoot": [0, 0, 12, 0.07, 0] }
+      ]
+    },
+    "5": {
+      "name": "Left uppercut", "nameSP": "Right uppercut", "detail": "lead uppercut", "detailSP": "lead uppercut",
+      "say": { "tr": "beş", "en": "five" },
+      "side": "lead", "type": "punch", "hand": "l", "dur": 0.6, "retrace": false,
+      "keys": [
+        { "t": 0.3, "ease": "inOutSine", "hipYaw": 28, "lean": -8, "pitch": 8, "root": [-0.05, -0.09, 0],
+          "lHand": [-0.07, -0.36, 0.16], "lPole": [-0.2, -1, -0.4] },
+        { "t": 0.56, "ease": "outCubic", "hit": { "hand": "l", "push": [0.15, 0.5] },
+          "hipYaw": 52, "twist": 6, "lean": 2, "pitch": 2, "root": [-0.01, -0.015, 0.03], "lShrug": 0.02,
+          "lHand": [-0.02, -0.1, 0.48], "lPole": [0, -1, -0.25], "lFoot": [0, 0, 40, 0.03, 0] },
+        { "t": 0.66, "ease": "linear",
+          "hipYaw": 52, "twist": 6, "lean": 2, "pitch": 2, "root": [-0.01, -0.015, 0.03], "lShrug": 0.02,
+          "lHand": [-0.02, -0.1, 0.48], "lPole": [0, -1, -0.25], "lFoot": [0, 0, 40, 0.03, 0] },
+        { "t": 0.84, "ease": "inOutSine", "hipYaw": 30, "lean": -4, "pitch": 6, "root": [-0.03, -0.05, 0.01],
+          "lHand": [-0.07, -0.3, 0.2], "lPole": [-0.2, -1, -0.4] },
+        { "t": 1, "ease": "inOutSine", "pose": "guard" }
+      ]
+    },
+    "6": {
+      "name": "Right uppercut", "nameSP": "Left uppercut", "detail": "rear uppercut", "detailSP": "rear uppercut",
+      "say": { "tr": "altı", "en": "six" },
+      "side": "rear", "type": "punch", "hand": "r", "dur": 0.62, "retrace": false,
+      "keys": [
+        { "t": 0.3, "ease": "inOutSine", "hipYaw": 42, "lean": 8, "pitch": 8, "root": [0.05, -0.09, 0],
+          "rHand": [0.07, -0.36, 0.08], "rPole": [0.2, -1, -0.4] },
+        { "t": 0.56, "ease": "outCubic", "hit": { "hand": "r", "push": [-0.15, 0.5] },
+          "hipYaw": 4, "twist": -10, "lean": -2, "pitch": 4, "root": [0.01, -0.015, 0.1], "rShrug": 0.02,
+          "rHand": [0.07, -0.11, 0.38], "rPole": [0, -1, -0.25], "lHand": [-0.09, -0.13, 0.28],
+          "rFoot": [0, 0, 14, 0.07, 0] },
+        { "t": 0.66, "ease": "linear",
+          "hipYaw": 4, "twist": -10, "lean": -2, "pitch": 4, "root": [0.01, -0.015, 0.1], "rShrug": 0.02,
+          "rHand": [0.07, -0.11, 0.38], "rPole": [0, -1, -0.25], "lHand": [-0.09, -0.13, 0.28],
+          "rFoot": [0, 0, 14, 0.07, 0] },
+        { "t": 0.84, "ease": "inOutSine", "hipYaw": 38, "lean": 4, "pitch": 6, "root": [0.03, -0.05, 0.01],
+          "rHand": [0.07, -0.3, 0.12], "rPole": [0.2, -1, -0.4] },
+        { "t": 1, "ease": "inOutSine", "pose": "guard" }
+      ]
+    },
+
+    "1b": { "derive": "1", "name": "Body jab", "nameSP": "Body jab", "detail": "left straight, to the body", "detailSP": "right straight, to the body",
+      "say": { "tr": "bir gövde", "en": "one body" }, "body": true, "dur": 0.42,
+      "add": { "root": [0, -0.13, 0], "pitch": 8, "lHand": [0, -0.28, -0.02] } },
+    "2b": { "derive": "2", "name": "Body cross", "nameSP": "Body cross", "detail": "right straight, to the body", "detailSP": "left straight, to the body",
+      "say": { "tr": "iki gövde", "en": "two body" }, "body": true, "dur": 0.5,
+      "add": { "root": [0, -0.13, 0], "pitch": 8, "rHand": [0, -0.28, -0.02] } },
+    "3b": { "derive": "3", "name": "Left body hook", "nameSP": "Right body hook", "detail": "lead hook, to the body", "detailSP": "lead hook, to the body",
+      "say": { "tr": "üç gövde", "en": "three body" }, "body": true, "dur": 0.6,
+      "add": { "root": [-0.03, -0.12, 0], "lean": -5, "pitch": 6, "lHand": [0, -0.2, -0.02], "lPole": [0, -0.6, 0] } },
+    "4b": { "derive": "4", "name": "Right body hook", "nameSP": "Left body hook", "detail": "rear hook, to the body", "detailSP": "rear hook, to the body",
+      "say": { "tr": "dört gövde", "en": "four body" }, "body": true, "dur": 0.62,
+      "add": { "root": [0.03, -0.12, 0], "lean": 5, "pitch": 6, "rHand": [0, -0.2, -0.02], "rPole": [0, -0.6, 0] } },
+    "5b": { "derive": "5", "name": "Left body uppercut", "nameSP": "Right body uppercut", "detail": "lead uppercut, to the body", "detailSP": "lead uppercut, to the body",
+      "say": { "tr": "beş gövde", "en": "five body" }, "body": true, "dur": 0.62,
+      "add": { "root": [0, -0.05, 0], "lHand": [0, -0.2, 0.02] } },
+    "6b": { "derive": "6", "name": "Right body uppercut", "nameSP": "Left body uppercut", "detail": "rear uppercut, to the body", "detailSP": "rear uppercut, to the body",
+      "say": { "tr": "altı gövde", "en": "six body" }, "body": true, "dur": 0.64,
+      "add": { "root": [0, -0.05, 0], "rHand": [0, -0.2, 0.02] } },
+
+    "SL": {
+      "name": "Slip left", "detail": "move your head to the left",
+      "say": { "tr": "slip sol", "en": "slip left" },
+      "side": "def", "type": "defense", "dur": 0.5, "retrace": true, "hold": 0.14, "mirrorCode": "SR",
+      "keys": [
+        { "t": 0.4, "ease": "inOutSine", "root": [-0.11, -0.07, 0.03], "lean": -15, "hipYaw": 45, "twist": 4, "pitch": 7,
+          "lFoot": [0, 0, 15, 0, 0], "rFoot": [0, 0, 44, 0.02, 0] }
+      ]
+    },
+    "SR": {
+      "name": "Slip right", "detail": "move your head to the right",
+      "say": { "tr": "slip sağ", "en": "slip right" },
+      "side": "def", "type": "defense", "dur": 0.5, "retrace": true, "hold": 0.14, "mirrorCode": "SL",
+      "keys": [
+        { "t": 0.4, "ease": "inOutSine", "root": [0.1, -0.07, -0.02], "lean": 14, "hipYaw": 22, "twist": -6, "pitch": 5,
+          "lFoot": [0, 0, 22, 0.02, 0] }
+      ]
+    },
+    "RL": {
+      "name": "Roll left", "detail": "U-shape to the left", "say": { "tr": "eğil sol", "en": "roll left" },
+      "side": "def", "type": "defense", "dur": 0.8, "retrace": false, "mirrorCode": "RR",
+      "keys": [
+        { "t": 0.4, "ease": "inOutSine", "root": [0.05, -0.2, 0], "pitch": 16, "lean": 6, "hipYaw": 30 },
+        { "t": 0.72, "ease": "inOutSine", "root": [-0.12, -0.09, 0.01], "pitch": 7, "lean": -13, "hipYaw": 44 },
+        { "t": 1, "ease": "inOutSine", "pose": "guard" }
+      ]
+    },
+    "RR": {
+      "name": "Roll right", "detail": "U-shape to the right", "say": { "tr": "eğil sağ", "en": "roll right" },
+      "side": "def", "type": "defense", "dur": 0.8, "retrace": false, "mirrorCode": "RL",
+      "keys": [
+        { "t": 0.4, "ease": "inOutSine", "root": [-0.05, -0.2, 0], "pitch": 16, "lean": -6, "hipYaw": 40 },
+        { "t": 0.72, "ease": "inOutSine", "root": [0.11, -0.09, -0.01], "pitch": 7, "lean": 13, "hipYaw": 24 },
+        { "t": 1, "ease": "inOutSine", "pose": "guard" }
+      ]
+    },
+    "PB": {
+      "name": "Pull back", "detail": "shift your weight to the rear foot", "say": { "tr": "geri çekil", "en": "pull back" },
+      "side": "def", "type": "defense", "dur": 0.55, "retrace": true, "hold": 0.12,
+      "keys": [
+        { "t": 0.4, "ease": "outCubic", "root": [0.01, -0.04, -0.12], "pitch": -14, "hipYaw": 40,
+          "lFoot": [0, 0, 15, 0.03, 0] }
+      ]
+    },
+    "IN": {
+      "name": "Step in", "detail": "front foot first", "say": { "tr": "adım gir", "en": "step in" },
+      "side": "def", "type": "footwork", "dur": 0.5, "retrace": false, "travel": 0.25,
+      "keys": [
+        { "t": 0.25, "ease": "inOutSine", "root": [0, -0.01, 0.08], "lFoot": [0, 0.12, 15, 0, 0.04] },
+        { "t": 0.5, "ease": "inOutSine", "root": [0, -0.015, 0.17], "lFoot": [0, 0.25, 15, 0, 0] },
+        { "t": 0.75, "ease": "inOutSine", "root": [0, -0.01, 0.22], "lFoot": [0, 0.25, 15, 0, 0], "rFoot": [0, 0.13, 50, 0.02, 0.035] },
+        { "t": 1, "ease": "inOutSine", "root": [0, 0, 0.25], "lFoot": [0, 0.25, 15, 0, 0], "rFoot": [0, 0.25, 50, 0, 0] }
+      ]
+    },
+    "OUT": {
+      "name": "Step out", "detail": "rear foot first", "say": { "tr": "adım çık", "en": "step out" },
+      "side": "def", "type": "footwork", "dur": 0.5, "retrace": false, "travel": -0.25,
+      "keys": [
+        { "t": 0.25, "ease": "inOutSine", "root": [0, -0.01, -0.08], "rFoot": [0, -0.12, 50, 0, 0.04] },
+        { "t": 0.5, "ease": "inOutSine", "root": [0, -0.015, -0.17], "rFoot": [0, -0.25, 50, 0, 0] },
+        { "t": 0.75, "ease": "inOutSine", "root": [0, -0.01, -0.22], "rFoot": [0, -0.25, 50, 0, 0], "lFoot": [0, -0.13, 15, 0, 0.035] },
+        { "t": 1, "ease": "inOutSine", "root": [0, 0, -0.25], "rFoot": [0, -0.25, 50, 0, 0], "lFoot": [0, -0.25, 15, 0, 0] }
+      ]
+    },
+    "PV": {
+      "name": "Pivot", "detail": "turn on the front foot", "say": { "tr": "pivot", "en": "pivot" },
+      "side": "def", "type": "footwork", "dur": 0.95, "retrace": true, "hold": 0.12,
+      "keys": [
+        { "t": 0.42, "ease": "inOutSine", "pivot": -60, "root": [0, -0.03, 0], "rFoot": [0, 0, 50, 0.03, 0.02] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "_doc": "Tutorial rounds: each round is a themed set of 4 combinations. The round is split into equal slots, one per combination; each combination repeats in its own slot. If there are more rounds, the list starts over. Mixed rounds come at the end of the program, getting harder one by one.",
+  "tutorial": [
+    {
+      "title": "Straight punches",
+      "combos": [
+        "1-2",
+        "1-1-2",
+        "1-2-1-2",
+        "1b-2"
+      ],
+      "tip": "Jab and cross leave from the chin and return the same way; on the cross the rear heel turns out and the hip drives forward."
+    },
+    {
+      "title": "Hooks",
+      "combos": [
+        "1-2-3",
+        "2-3-2",
+        "3-2-3",
+        "1-2-3-4"
+      ],
+      "tip": "On a hook the elbow is at shoulder height and about 90°; power comes from the foot turn and the hip, the arm just carries it."
+    },
+    {
+      "title": "Uppercuts",
+      "combos": [
+        "1-2-5-2",
+        "5-2-3",
+        "6-3-2",
+        "5-6-3-2"
+      ],
+      "tip": "Before an uppercut, bend the knees slightly and dip to the same side; elbow underneath, about 90°, fist driving up."
+    },
+    {
+      "title": "Body and head",
+      "combos": [
+        "1-2-3b",
+        "1-1b-2",
+        "2b-3",
+        "1-2b-3-2"
+      ],
+      "tip": "When going to the body, drop with your knees, not your hands; keep your head off the line, the other hand on your cheek."
+    },
+    {
+      "title": "Slip and counter",
+      "combos": [
+        "1-SL-3",
+        "1-SR-2",
+        "1-2-SR-SL",
+        "SL-3-2"
+      ],
+      "tip": "On a slip the head moves outside the punch; bend from the waist and knees, keep your hands up, counter from the side you slipped to."
+    },
+    {
+      "title": "Roll and pull back",
+      "combos": [
+        "1-2-RR",
+        "RR-RL-3-2",
+        "PB-2-3-2",
+        "RR-RL-3-5"
+      ],
+      "tip": "On a roll the head draws a U: go down with the knees, come up on the side. On a pull back the weight shifts to the rear foot; come straight back with the cross."
+    },
+    {
+      "title": "Footwork",
+      "combos": [
+        "IN-1-2-OUT",
+        "1-2-OUT",
+        "IN-1-2-3-OUT",
+        "1-2-3-PV"
+      ],
+      "tip": "Stepping in, the front foot moves first; stepping out, the rear foot first. Never cross your feet; pivot on the ball of the front foot."
+    }
+  ],
+  "mix": {
+    "baseMaxLevel": 2,
+    "topMaxLevel": 4,
+    "gapScales": [
+      1.0,
+      0.75,
+      0.55
+    ],
+    "difficulty": {
+      "easy": {
+        "levelShift": -1,
+        "gapMul": 1.25
+      },
+      "normal": {
+        "levelShift": 0,
+        "gapMul": 1.0
+      },
+      "hard": {
+        "levelShift": 1,
+        "gapMul": 0.8,
+        "minLevelFromTop": 2
+      }
+    },
+    "tip": "Mixed round: combinations come at random. Listen to the voice command and try to throw it without looking at the animation."
+  }
+}

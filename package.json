@@ -1,0 +1,64 @@
+{
+  "name": "shadow-boxing-trainer",
+  "productName": "Shadow Boxing Trainer",
+  "version": "1.0.0",
+  "description": "Shadow boxing trainer for Windows — round timer, voice commands and two-angle skeleton animation",
+  "author": "H1potenus",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "electron . --dev",
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "capture": "electron . --capture=docs/screenshots",
+    "web": "python -m http.server 5178 --directory src",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.h1potenus.shadowboxingtrainer",
+    "productName": "Shadow Boxing Trainer",
+    "copyright": "Copyright © 2026 H1potenus",
+    "files": [
+      "electron/**",
+      "src/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "ShadowBoxingTrainer-${version}-Portable.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Shadow Boxing Trainer",
+      "artifactName": "ShadowBoxingTrainer-${version}-Setup.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

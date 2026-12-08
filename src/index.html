@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shadow Boxing Trainer</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- HOME SCREEN -->
+  <section id="home" class="screen active" aria-label="Home screen">
+    <header class="home-head">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30c-4-1-6-5-5-10 1-6 6-10 13-10h6c7 0 12 5 12 12v4c0 6-4 10-10 10h-7c-5 0-8-2-9-6z" fill="currentColor"/><rect x="12" y="34" width="20" height="7" rx="2" fill="currentColor" opacity=".55"/></svg>
+        <div>
+          <h1>Shadow Boxing Trainer</h1>
+          <p class="sub">Pick a module and start</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="homeSettings" title="Settings" aria-label="Settings">⚙</button>
+    </header>
+    <div id="moduleGrid" class="module-grid"></div>
+    <footer class="home-foot">Space: start/pause · F11: full screen</footer>
+  </section>
+
+  <!-- TRAINING SCREEN -->
+  <section id="training" class="screen" aria-label="Training">
+    <header class="t-head">
+      <button class="btn ghost" id="backBtn" title="Back to home screen">← Back</button>
+      <div class="t-title" id="moduleTitle">Boxing</div>
+      <div class="t-actions">
+        <button class="btn ghost" id="programBtn" title="Round program">☰ Program</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="clock-area">
+      <div class="phase" id="phaseLabel">Ready</div>
+      <div class="clock" id="clock">0:10</div>
+      <div class="progress"><div class="bar" id="progressBar"></div></div>
+      <div class="dots" id="roundDots"></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <figure class="panel" id="fpvPanel">
+        <canvas id="fpvCanvas"></canvas>
+        <figcaption>First person</figcaption>
+      </figure>
+      <figure class="panel" id="sidePanel">
+        <canvas id="sideCanvas"></canvas>
+        <figcaption>Side view</figcaption>
+      </figure>
+    </div>
+
+    <div class="combo-area">
+      <div class="combo-label" id="comboLabel"></div>
+      <div class="chips" id="chips"></div>
+      <div class="tip" id="tip"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="resetBtn" title="Reset">⟲ Reset</button>
+      <button class="btn primary big" id="playBtn" title="Start / Pause (Space)">▶ Start</button>
+      <button class="btn" id="skipBtn" title="Skip to the next phase">Skip ⏭</button>
+    </div>
+
+    <!-- Program drawer -->
+    <aside class="drawer" id="programDrawer" aria-label="Program">
+      <div class="drawer-head">
+        <h2>Program</h2>
+        <button class="icon-btn" data-close="programDrawer" aria-label="Close">✕</button>
+      </div>
+      <p class="hint">Click a round to jump to it.</p>
+      <ol class="program-list" id="programList"></ol>
+    </aside>
+
+    <!-- Summary -->
+    <div class="modal" id="summary" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <div class="modal-card">
+        <h2 id="summaryTitle">Workout complete 🥊</h2>
+        <div class="stats" id="summaryStats"></div>
+        <div class="modal-actions">
+          <button class="btn" id="summaryHome">Home</button>
+          <button class="btn primary" id="summaryAgain">Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings drawer (shared by both screens) -->
+  <aside class="drawer" id="settingsDrawer" aria-label="Settings">
+    <div class="drawer-head">
+      <h2>Settings</h2>
+      <button class="icon-btn" data-close="settingsDrawer" aria-label="Close">✕</button>
+    </div>
+    <div id="settingsNotice" class="notice" hidden></div>
+    <form id="settingsForm" class="settings-form" autocomplete="off"></form>
+    <div class="drawer-foot">
+      <button class="btn" id="resetDefaults" type="button">Restore defaults</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
