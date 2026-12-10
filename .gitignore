@@ -1,4 +1,4 @@
 node_modules/
 dist/
-screenshots/
+/screenshots/
 docs/screenshots/voices.txt
